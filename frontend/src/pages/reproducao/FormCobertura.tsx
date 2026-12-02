@@ -126,7 +126,7 @@ export default function FormCobertura() {
 
   useEffect(() => {
     if (!getAuthToken()) {
-      toast.error("Faca login para acessar coberturas.");
+      toast.error("Faça login para acessar coberturas.");
       navigate("/");
       return;
     }
@@ -235,7 +235,7 @@ export default function FormCobertura() {
   };
 
   return (
-    <MobileLayout title={isEditing ? "Editar Cobertura" : "Nova Cobertura / Inseminacao"} showBack>
+    <MobileLayout title={isEditing ? "Editar Cobertura" : "Nova Cobertura / Inseminação"} showBack>
       {isLoading ? (
         <div className="p-4 space-y-4">
           {[1, 2, 3, 4, 5].map((item) => (
@@ -245,7 +245,7 @@ export default function FormCobertura() {
       ) : (
         <form onSubmit={handleSubmit} className="p-4 space-y-4">
           <div className="space-y-2">
-            <Label>Doadora (Egua)</Label>
+            <Label>Doadora (Égua)</Label>
             <Select disabled={isEditing} value={form.doadoraAnimalId} onValueChange={(value) => set("doadoraAnimalId", value)}>
               <SelectTrigger><SelectValue placeholder="Selecione" /></SelectTrigger>
               <SelectContent>
@@ -306,7 +306,7 @@ export default function FormCobertura() {
                 <SelectTrigger><SelectValue placeholder="Opcional" /></SelectTrigger>
                 <SelectContent>
                   {form.tipoProcedimento === "MONTA_NATURAL" && (
-                    <SelectItem value={SEM_SEMEN}>Nao se aplica</SelectItem>
+                    <SelectItem value={SEM_SEMEN}>Não se aplica</SelectItem>
                   )}
                   {semenOptions.map((option) => (
                     <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>
@@ -327,12 +327,12 @@ export default function FormCobertura() {
           </div>
 
           <div className="space-y-2">
-            <Label>Observacoes</Label>
+            <Label>Observações</Label>
             <Textarea value={form.observacoes} onChange={(e) => set("observacoes", e.target.value)} rows={3} />
           </div>
 
           <Button type="submit" className="w-full h-12" disabled={isSubmitting}>
-            {isSubmitting ? "Salvando..." : isEditing ? "Salvar Alteracoes" : "Registrar Cobertura"}
+            {isSubmitting ? "Salvando..." : isEditing ? "Salvar Alterações" : "Registrar Cobertura"}
           </Button>
         </form>
       )}

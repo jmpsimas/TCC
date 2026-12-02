@@ -114,7 +114,7 @@ export default function ListaGestacoes() {
   const [isLoading, setIsLoading] = useState(true);
 
   const doadoras = useMemo(
-    () => animais.filter((animal) => ["EGUA", "Egua", "RECEPTORA", "Receptora"].includes(animal.categoria)),
+    () => animais.filter((animal) => ["EGUA", "Egua", "Égua", "RECEPTORA", "Receptora"].includes(animal.categoria)),
     [animais]
   );
 

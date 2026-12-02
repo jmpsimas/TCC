@@ -93,7 +93,7 @@ export default function ListaCoberturas() {
 
   const carregarCoberturas = useCallback(async () => {
     if (!getAuthToken()) {
-      toast.error("Faca login para visualizar coberturas.");
+      toast.error("Faça login para visualizar coberturas.");
       navigate("/");
       return;
     }
@@ -228,7 +228,7 @@ export default function ListaCoberturas() {
                   {cobertura.propriedadeNome ?? `Propriedade #${cobertura.propriedadeId}`} - {formatDate(cobertura.dataHora)}
                 </p>
                 <p className="text-xs text-muted-foreground mt-1">
-                  Semen: {cobertura.tipoSemen ? semenLabels[cobertura.tipoSemen] : "Nao se aplica"}
+                  Semen: {cobertura.tipoSemen ? semenLabels[cobertura.tipoSemen] : "Não se aplica"}
                 </p>
                 {cobertura.observacoes && (
                   <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{cobertura.observacoes}</p>
@@ -244,7 +244,7 @@ export default function ListaCoberturas() {
               Pagina {page + 1} de {totalPages}
             </span>
             <Button type="button" variant="outline" disabled={page + 1 >= totalPages} onClick={() => setPage((prev) => prev + 1)}>
-              Proxima
+              Próxima
             </Button>
           </div>
           </>

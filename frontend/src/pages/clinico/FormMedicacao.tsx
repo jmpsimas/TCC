@@ -48,7 +48,7 @@ function formatDate(value: string) {
 }
 
 function getInsumoNome(insumo: InsumoResumo) {
-  return getInsumoResumoNome(insumo) || "Insumo nao informado";
+  return getInsumoResumoNome(insumo) || "Insumo não informado";
 }
 
 export default function FormMedicacao() {
@@ -66,7 +66,7 @@ export default function FormMedicacao() {
 
   useEffect(() => {
     if (!getAuthToken()) {
-      toast.error("Faca login para registrar medicacoes.");
+      toast.error("Faça login para registrar medicações.");
       navigate("/");
       return;
     }
@@ -80,7 +80,7 @@ export default function FormMedicacao() {
       })
       .catch((error) => {
         toast.error(getApiErrorMessage(error));
-        console.error("Erro ao carregar formulario de medicacao:", error);
+        console.error("Erro ao carregar formulário de medicação:", error);
       })
       .finally(() => setIsLoading(false));
   }, [navigate]);
@@ -93,7 +93,7 @@ export default function FormMedicacao() {
     if (!form.atendimentoId) return "Selecione um atendimento.";
     if (!form.insumoId) return "Selecione um medicamento/insumo.";
     if (!form.dose.trim()) return "Informe a dose.";
-    if (!form.viaAdministracao) return "Selecione a via de administracao.";
+    if (!form.viaAdministracao) return "Selecione a via de administração.";
 
     return "";
   };
@@ -118,19 +118,19 @@ export default function FormMedicacao() {
 
     try {
       await clinicoService.registrarMedicacao(Number(form.atendimentoId), buildPayload());
-      toast.success("Medicacao registrada");
+      toast.success("Medicação registrada");
       setForm(initialForm);
       navigate("/clinico/medicacoes");
     } catch (error) {
       toast.error(getApiErrorMessage(error));
-      console.error("Erro ao registrar medicacao:", error);
+      console.error("Erro ao registrar medicação:", error);
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <MobileLayout title="Aplicacao de Medicacao" showBack>
+    <MobileLayout title="Aplicação de Medicação" showBack>
       {isLoading ? (
         <div className="p-4 space-y-4">
           {[1, 2, 3, 4].map((item) => (
@@ -186,12 +186,12 @@ export default function FormMedicacao() {
           </div>
 
           <div className="space-y-2">
-            <Label>Observacoes</Label>
+            <Label>Observações</Label>
             <Textarea value={form.observacoes} onChange={(e) => set("observacoes", e.target.value)} rows={3} />
           </div>
 
           <Button type="submit" className="w-full h-12" disabled={isSubmitting}>
-            {isSubmitting ? "Registrando..." : "Registrar Medicacao"}
+            {isSubmitting ? "Registrando..." : "Registrar Medicação"}
           </Button>
         </form>
       )}

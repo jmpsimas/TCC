@@ -31,7 +31,7 @@ export default function ListaMedicacoes() {
 
   const carregarMedicacoes = useCallback(async () => {
     if (!getAuthToken()) {
-      toast.error("Faca login para visualizar medicacoes.");
+      toast.error("Faça login para visualizar medicações.");
       navigate("/");
       return;
     }
@@ -56,7 +56,7 @@ export default function ListaMedicacoes() {
       setTotalPages(Math.max(1, atendimentosPage.totalPages ?? 1));
     } catch (error) {
       toast.error(getApiErrorMessage(error));
-      console.error("Erro ao listar medicacoes:", error);
+      console.error("Erro ao listar medicações:", error);
     } finally {
       setIsLoading(false);
     }
@@ -67,7 +67,7 @@ export default function ListaMedicacoes() {
   }, [carregarMedicacoes]);
 
   return (
-    <MobileLayout title="Medicacoes" showBack headerRight={
+    <MobileLayout title="Medicações" showBack headerRight={
       <Button size="icon" variant="ghost" onClick={() => navigate("/clinico/medicacao/novo")}><Plus className="h-5 w-5" /></Button>
     }>
       {isLoading ? (
@@ -77,7 +77,7 @@ export default function ListaMedicacoes() {
           ))}
         </div>
       ) : items.length === 0 ? (
-        <EmptyState icon={Pill} title="Nenhuma medicacao" description="Registre a primeira medicacao" actionLabel="Nova Medicacao" onAction={() => navigate("/clinico/medicacao/novo")} />
+        <EmptyState icon={Pill} title="Nenhuma medicação" description="Registre a primeira medicação" actionLabel="Nova Medicação" onAction={() => navigate("/clinico/medicacao/novo")} />
       ) : (
         <div className="p-4 space-y-2">
           {items.map((medicacao) => {
@@ -109,7 +109,7 @@ export default function ListaMedicacoes() {
               Pagina {page + 1} de {totalPages}
             </span>
             <Button type="button" variant="outline" disabled={page + 1 >= totalPages} onClick={() => setPage((prev) => prev + 1)}>
-              Proxima
+              Próxima
             </Button>
           </div>
         </div>

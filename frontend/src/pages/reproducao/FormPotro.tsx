@@ -84,13 +84,13 @@ export default function FormPotro() {
 
   useEffect(() => {
     if (!getAuthToken()) {
-      toast.error("Faca login para acessar potros.");
+      toast.error("Faça login para acessar potros.");
       navigate("/");
       return;
     }
 
     if (!Number.isFinite(partoIdNumber)) {
-      toast.error("Parto invalido.");
+      toast.error("Parto inválido.");
       navigate("/reproducao/partos");
       return;
     }
@@ -107,7 +107,7 @@ export default function FormPotro() {
         const potro = potros.find((item) => item.id === potroIdNumber);
 
         if (!potro) {
-          toast.error("Potro nao encontrado.");
+          toast.error("Potro não encontrado.");
           navigate(`/reproducao/parto/${partoIdNumber}`);
           return;
         }
@@ -126,7 +126,7 @@ export default function FormPotro() {
   };
 
   const validate = () => {
-    if (!Number.isFinite(partoIdNumber)) return "Parto invalido.";
+    if (!Number.isFinite(partoIdNumber)) return "Parto inválido.";
 
     const peso = form.pesoNascimento ? Number(form.pesoNascimento) : null;
     if (peso != null && (!Number.isFinite(peso) || peso <= 0)) return "Informe um peso positivo.";
@@ -255,7 +255,7 @@ export default function FormPotro() {
           </div>
 
           <Button type="submit" className="w-full h-12" disabled={isSubmitting}>
-            {isSubmitting ? "Salvando..." : isEditing ? "Salvar Alteracoes" : "Registrar Potro"}
+            {isSubmitting ? "Salvando..." : isEditing ? "Salvar Alterações" : "Registrar Potro"}
           </Button>
         </form>
       )}

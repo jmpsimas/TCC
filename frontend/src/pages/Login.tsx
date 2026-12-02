@@ -66,7 +66,7 @@ export default function Login() {
       }
 
       if (!data.token) {
-        throw new Error("Token nao recebido do servidor");
+        throw new Error("Token não recebido do servidor");
       }
 
       localStorage.setItem("token", data.token);

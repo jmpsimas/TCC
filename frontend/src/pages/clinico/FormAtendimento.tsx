@@ -22,9 +22,9 @@ import type { Animal } from "@/types";
 import { toast } from "sonner";
 
 const tipoOptions: Array<{ value: TipoAtendimento; label: string }> = [
-  { value: "CLINICO_GERAL", label: "Clinico geral" },
-  { value: "VACINACAO", label: "Vacinacao" },
-  { value: "VERMIFUGACAO", label: "Vermifugacao" },
+  { value: "CLINICO_GERAL", label: "Clínico geral" },
+  { value: "VACINACAO", label: "Vacinação" },
+  { value: "VERMIFUGACAO", label: "Vermifugação" },
   { value: "EXAME_LABORATORIO", label: "Exame laboratorial" },
 ];
 
@@ -112,7 +112,7 @@ export default function FormAtendimento() {
 
   useEffect(() => {
     if (!getAuthToken()) {
-      toast.error("Faca login para acessar atendimentos.");
+      toast.error("Faça login para acessar atendimentos.");
       navigate("/");
       return;
     }
@@ -155,7 +155,7 @@ export default function FormAtendimento() {
     if (!form.propriedadeId) return "Selecione uma propriedade.";
     if (!form.tipoAtendimento) return "Selecione o tipo de atendimento.";
     if (!form.queixaPrincipal.trim()) return "Informe a queixa principal.";
-    if (!form.diagnosticoPresuntivo.trim()) return "Informe o diagnostico presuntivo.";
+    if (!form.diagnosticoPresuntivo.trim()) return "Informe o diagnóstico presuntivo.";
     if (!form.conduta.trim()) return "Informe a conduta.";
 
     return "";
@@ -265,7 +265,7 @@ export default function FormAtendimento() {
             <Textarea required value={form.queixaPrincipal} onChange={(e) => set("queixaPrincipal", e.target.value)} rows={2} />
           </div>
           <div className="space-y-2">
-            <Label>Diagnostico Presuntivo *</Label>
+            <Label>Diagnóstico Presuntivo *</Label>
             <Textarea required value={form.diagnosticoPresuntivo} onChange={(e) => set("diagnosticoPresuntivo", e.target.value)} rows={2} />
           </div>
           <div className="space-y-2">
@@ -275,10 +275,10 @@ export default function FormAtendimento() {
 
           {isEditing && (
             <div className="space-y-2">
-              <Label>Medicacoes aplicadas</Label>
+              <Label>Medicações aplicadas</Label>
               {medicacoes.length === 0 ? (
                 <p className="text-sm text-muted-foreground rounded-xl border border-border bg-card p-3">
-                  Nenhuma medicacao registrada.
+                  Nenhuma medicação registrada.
                 </p>
               ) : (
                 <div className="space-y-2">
@@ -299,7 +299,7 @@ export default function FormAtendimento() {
           )}
 
           <Button type="submit" className="w-full h-12" disabled={isSubmitting}>
-            {isSubmitting ? "Salvando..." : isEditing ? "Salvar Alteracoes" : "Registrar Atendimento"}
+            {isSubmitting ? "Salvando..." : isEditing ? "Salvar Alterações" : "Registrar Atendimento"}
           </Button>
         </form>
       )}

@@ -111,7 +111,7 @@ export default function FormGestacao() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const doadoras = useMemo(
-    () => animais.filter((animal) => ["EGUA", "Egua", "RECEPTORA", "Receptora"].includes(animal.categoria)),
+    () => animais.filter((animal) => ["EGUA", "Egua", "Égua", "RECEPTORA", "Receptora"].includes(animal.categoria)),
     [animais]
   );
 

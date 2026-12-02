@@ -18,7 +18,7 @@ const PAGE_SIZE = 10;
 
 const categorias: Array<{ value: CategoriaAnimal; label: string }> = [
   { value: "GARANHAO", label: "Garanhao" },
-  { value: "EGUA", label: "Egua" },
+  { value: "EGUA", label: "Égua" },
   { value: "POTRO", label: "Potro" },
   { value: "RECEPTORA", label: "Receptora" },
 ];
@@ -71,7 +71,7 @@ export default function ListaAnimais() {
 
   const carregarAnimais = useCallback(async () => {
     if (!getAuthToken()) {
-      toast.error("Faca login para visualizar seus animais.");
+      toast.error("Faça login para visualizar seus animais.");
       navigate("/");
       return;
     }
@@ -272,8 +272,8 @@ export default function ListaAnimais() {
           <>
             <div className="space-y-2">
               {filtered.map((animal) => {
-                const raca = animal.nomeRaca || "Sem Raca Definida";
-                const identificacao = animal.identificacao?.trim() || "Sem identificacao";
+                const raca = animal.nomeRaca || "Sem Raça Definida";
+                const identificacao = animal.identificacao?.trim() || "Sem identificação";
                 const photoUrl = getAnimalPhotoUrl(animal.urlFoto);
                 const shouldShowPhoto = photoUrl && !failedPhotoIds.has(animal.id);
 

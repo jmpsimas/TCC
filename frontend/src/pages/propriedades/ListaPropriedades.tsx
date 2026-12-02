@@ -30,10 +30,10 @@ function toPropriedade(api: PropriedadeApi): Propriedade {
 function labelTipoPropriedade(tipo: Propriedade["tipo_propriedade"]) {
   const labels: Record<string, string> = {
     HARAS: "Haras",
-    CENTRO_DE_REPRODUCAO: "Centro de Reproducao",
+    CENTRO_DE_REPRODUCAO: "Centro de Reprodução",
     FAZENDA: "Fazenda",
     Haras: "Haras",
-    Centro_de_Reproducao: "Centro de Reproducao",
+    Centro_de_Reproducao: "Centro de Reprodução",
     Fazenda: "Fazenda",
   };
 
@@ -46,7 +46,7 @@ export default function ListaPropriedades() {
 
   useEffect(() => {
     if (!getAuthToken()) {
-      toast.error("Faca login para visualizar suas propriedades.");
+      toast.error("Faça login para visualizar suas propriedades.");
       navigate("/");
     }
   }, [navigate]);
@@ -90,7 +90,7 @@ export default function ListaPropriedades() {
       ) : propriedadesQuery.isError ? (
         <div className="p-4">
           <div className="rounded-xl border border-destructive/30 bg-destructive/10 p-4">
-            <p className="text-sm font-semibold text-destructive">Nao foi possivel carregar as propriedades</p>
+            <p className="text-sm font-semibold text-destructive">Não foi possível carregar as propriedades</p>
             <p className="mt-1 text-xs text-muted-foreground">{errorMessage}</p>
             <Button type="button" variant="outline" className="mt-3 w-full" onClick={() => propriedadesQuery.refetch()}>
               Tentar novamente

@@ -11,9 +11,9 @@ import { toast } from "sonner";
 const PAGE_SIZE = 10;
 
 const tipoLabels: Record<TipoAtendimento, string> = {
-  CLINICO_GERAL: "Clinico geral",
-  VACINACAO: "Vacinacao",
-  VERMIFUGACAO: "Vermifugacao",
+  CLINICO_GERAL: "Clínico geral",
+  VACINACAO: "Vacinação",
+  VERMIFUGACAO: "Vermifugação",
   EXAME_LABORATORIO: "Exame laboratorial",
 };
 
@@ -33,7 +33,7 @@ export default function Prontuario() {
 
   const carregarAtendimentos = useCallback(async () => {
     if (!getAuthToken()) {
-      toast.error("Faca login para visualizar o prontuario.");
+      toast.error("Faça login para visualizar o prontuário.");
       navigate("/");
       return;
     }
@@ -57,7 +57,7 @@ export default function Prontuario() {
   }, [carregarAtendimentos]);
 
   return (
-    <MobileLayout title="Prontuario" showBack headerRight={
+    <MobileLayout title="Prontuário" showBack headerRight={
       <Button size="icon" variant="ghost" onClick={() => navigate("/clinico/atendimento/novo")}><Plus className="h-5 w-5" /></Button>
     }>
       {isLoading ? (
@@ -104,7 +104,7 @@ export default function Prontuario() {
               Pagina {page + 1} de {totalPages}
             </span>
             <Button type="button" variant="outline" disabled={page + 1 >= totalPages} onClick={() => setPage((prev) => prev + 1)}>
-              Proxima
+              Próxima
             </Button>
           </div>
         </div>

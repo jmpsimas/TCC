@@ -78,13 +78,13 @@ export default function DetalheParto() {
 
   const carregarDetalhe = useCallback(async () => {
     if (!getAuthToken()) {
-      toast.error("Faca login para visualizar partos.");
+      toast.error("Faça login para visualizar partos.");
       navigate("/");
       return;
     }
 
     if (!Number.isFinite(partoId)) {
-      toast.error("Parto invalido.");
+      toast.error("Parto inválido.");
       navigate("/reproducao/partos");
       return;
     }
@@ -189,7 +189,7 @@ export default function DetalheParto() {
           )}
         </div>
       ) : (
-        <EmptyState icon={Baby} title="Parto nao encontrado" description="Volte para a listagem e tente novamente" />
+        <EmptyState icon={Baby} title="Parto não encontrado" description="Volte para a listagem e tente novamente" />
       )}
     </MobileLayout>
   );

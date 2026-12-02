@@ -133,7 +133,7 @@ export default function ListaCheckups() {
       setTotalPages(Math.max(1, normalized.totalPages ?? 1));
     } catch (error) {
       console.error("Erro ao listar check-ups:", error);
-      toast.error("Nao foi possivel carregar os check-ups. Veja o console para o erro da API.");
+      toast.error("Não foi possível carregar os check-ups. Veja o console para o erro da API.");
     } finally {
       setIsLoading(false);
     }
@@ -250,7 +250,7 @@ export default function ListaCheckups() {
               Pagina {page + 1} de {totalPages}
             </span>
             <Button type="button" variant="outline" disabled={page + 1 >= totalPages} onClick={() => setPage((prev) => prev + 1)}>
-              Proxima
+              Próxima
             </Button>
           </div>
           </>

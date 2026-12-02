@@ -137,7 +137,7 @@ export default function FormParto() {
 
   useEffect(() => {
     if (!getAuthToken()) {
-      toast.error("Faca login para acessar partos.");
+      toast.error("Faça login para acessar partos.");
       navigate("/");
       return;
     }
@@ -315,7 +315,7 @@ export default function FormParto() {
           </div>
 
           <Button type="submit" className="w-full h-12" disabled={isSubmitting}>
-            {isSubmitting ? "Salvando..." : isEditing ? "Salvar Alteracoes" : "Registrar Parto"}
+            {isSubmitting ? "Salvando..." : isEditing ? "Salvar Alterações" : "Registrar Parto"}
           </Button>
         </form>
       )}

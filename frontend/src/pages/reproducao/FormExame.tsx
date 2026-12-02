@@ -140,7 +140,7 @@ export default function FormExame() {
 
   useEffect(() => {
     if (!getAuthToken()) {
-      toast.error("Faca login para acessar exames reprodutivos.");
+      toast.error("Faça login para acessar exames reprodutivos.");
       navigate("/");
       return;
     }
@@ -178,10 +178,10 @@ export default function FormExame() {
   const validate = () => {
     const diametro = Number(form.diametroFolicular);
 
-    if (!form.animalId) return "Selecione uma egua/receptora.";
+    if (!form.animalId) return "Selecione uma égua/receptora.";
     if (!form.propriedadeId) return "Selecione uma propriedade.";
     if (!form.dataHora.trim()) return "Informe a data/hora.";
-    if (!Number.isFinite(diametro) || diametro <= 0) return "Informe um diametro folicular positivo.";
+    if (!Number.isFinite(diametro) || diametro <= 0) return "Informe um diâmetro folicular positivo.";
 
     return "";
   };
@@ -245,7 +245,7 @@ export default function FormExame() {
       ) : (
         <form onSubmit={handleSubmit} className="p-4 space-y-4">
           <div className="space-y-2">
-            <Label>Egua / Receptora</Label>
+            <Label>Égua / Receptora</Label>
             <Select disabled={isEditing} value={form.animalId} onValueChange={(value) => set("animalId", value)}>
               <SelectTrigger><SelectValue placeholder="Selecione" /></SelectTrigger>
               <SelectContent>
@@ -283,7 +283,7 @@ export default function FormExame() {
 
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-2">
-              <Label>Diametro Folicular (mm)</Label>
+              <Label>Diâmetro Folicular (mm)</Label>
               <Input
                 type="number"
                 min="0"
@@ -306,7 +306,7 @@ export default function FormExame() {
           </div>
 
           <div className="space-y-2">
-            <Label>Corpo Luteo</Label>
+            <Label>Corpo Lúteo</Label>
             <Select value={form.corpoLuteo} onValueChange={(value: CorpoLuteo) => set("corpoLuteo", value)}>
               <SelectTrigger><SelectValue /></SelectTrigger>
               <SelectContent>
@@ -331,12 +331,12 @@ export default function FormExame() {
           </div>
 
           <div className="space-y-2">
-            <Label>Observacoes</Label>
+            <Label>Observações</Label>
             <Textarea value={form.observacoes} onChange={(e) => set("observacoes", e.target.value)} rows={3} />
           </div>
 
           <Button type="submit" className="w-full h-12" disabled={isSubmitting}>
-            {isSubmitting ? "Salvando..." : isEditing ? "Salvar Alteracoes" : "Registrar Exame"}
+            {isSubmitting ? "Salvando..." : isEditing ? "Salvar Alterações" : "Registrar Exame"}
           </Button>
         </form>
       )}

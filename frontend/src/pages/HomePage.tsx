@@ -69,7 +69,7 @@ export default function HomePage() {
 
         {dashboardQuery.isError && (
           <div className="mb-6 rounded-xl border border-destructive/30 bg-destructive/10 p-4">
-            <p className="text-sm font-semibold text-destructive">Nao foi possivel carregar o resumo</p>
+            <p className="text-sm font-semibold text-destructive">Não foi possível carregar o resumo</p>
             <p className="mt-1 text-xs text-muted-foreground">{errorMessage}</p>
             <Button type="button" variant="outline" className="mt-3 w-full" onClick={() => dashboardQuery.refetch()}>
               Tentar novamente

@@ -89,7 +89,7 @@ export default function ListaExames() {
 
   const carregarExames = useCallback(async () => {
     if (!getAuthToken()) {
-      toast.error("Faca login para visualizar exames reprodutivos.");
+      toast.error("Faça login para visualizar exames reprodutivos.");
       navigate("/");
       return;
     }
@@ -230,7 +230,7 @@ export default function ListaExames() {
               Pagina {page + 1} de {totalPages}
             </span>
             <Button type="button" variant="outline" disabled={page + 1 >= totalPages} onClick={() => setPage((prev) => prev + 1)}>
-              Proxima
+              Próxima
             </Button>
           </div>
           </>

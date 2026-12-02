@@ -41,7 +41,7 @@ export default function FormPropriedade() {
     if (!id) return;
 
     if (!getAuthToken()) {
-      toast.error("Faca login para editar a propriedade.");
+      toast.error("Faça login para editar a propriedade.");
       navigate("/");
       return;
     }
@@ -59,7 +59,7 @@ export default function FormPropriedade() {
         });
       })
       .catch((error) => {
-        toast.error("Nao foi possivel carregar a propriedade.");
+        toast.error("Não foi possível carregar a propriedade.");
         console.error("Erro ao carregar propriedade:", error);
       });
   }, [id, navigate]);
@@ -68,7 +68,7 @@ export default function FormPropriedade() {
     e.preventDefault();
 
     if (!getAuthToken()) {
-      toast.error("Faca login com um veterinario antes de salvar a propriedade.");
+      toast.error("Faça login com um veterinário antes de salvar a propriedade.");
       navigate("/");
       return;
     }
@@ -140,14 +140,14 @@ export default function FormPropriedade() {
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="HARAS">Haras</SelectItem>
-              <SelectItem value="CENTRO_DE_REPRODUCAO">Centro de Reproducao</SelectItem>
+              <SelectItem value="CENTRO_DE_REPRODUCAO">Centro de Reprodução</SelectItem>
               <SelectItem value="FAZENDA">Fazenda</SelectItem>
             </SelectContent>
           </Select>
         </div>
         <div className="space-y-2">
-          <Label>Endereco</Label>
-          <Input value={form.endereco} onChange={(e) => set("endereco", e.target.value)} placeholder="Endereco" />
+          <Label>Endereço</Label>
+          <Input value={form.endereco} onChange={(e) => set("endereco", e.target.value)} placeholder="Endereço" />
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-2">
@@ -170,7 +170,7 @@ export default function FormPropriedade() {
           </div>
         </div>
         <Button type="submit" className="w-full h-12" disabled={isSubmitting}>
-          {isSubmitting ? "Salvando..." : isEditing ? "Salvar Alteracoes" : "Cadastrar"}
+          {isSubmitting ? "Salvando..." : isEditing ? "Salvar Alterações" : "Cadastrar"}
         </Button>
       </form>
     </MobileLayout>
