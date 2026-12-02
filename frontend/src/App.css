@@ -1,0 +1,142 @@
+.desktop-sidebar,
+.desktop-topbar {
+  display: none;
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .app-shell { max-width: 768px; }
+  .app-main { padding-bottom: 88px; }
+}
+
+@media (min-width: 1024px) {
+  .app-shell {
+    display: block;
+    max-width: none;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  .desktop-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 40;
+    display: flex;
+    width: 252px;
+    flex-direction: column;
+    padding: 26px 16px 18px;
+    overflow-y: auto;
+    border-right: 1px solid hsl(var(--border));
+    background: hsl(var(--card));
+  }
+
+  .desktop-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 10px 26px;
+    text-align: left;
+  }
+
+  .desktop-brand img { width: 42px; height: 42px; object-fit: contain; border-radius: 12px; }
+  .desktop-brand span { display: flex; flex-direction: column; gap: 2px; }
+  .desktop-brand strong { color: hsl(var(--foreground)); font-size: 17px; letter-spacing: -0.03em; }
+  .desktop-brand small { color: hsl(var(--muted-foreground)); font-size: 11px; }
+  .desktop-nav { display: flex; flex: 1; flex-direction: column; gap: 24px; }
+  .desktop-nav-section > p { margin: 0 10px 8px; color: hsl(var(--muted-foreground)); font-size: 10px; font-weight: 700; letter-spacing: .12em; }
+  .desktop-nav-link, .desktop-logout {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 12px;
+    min-height: 40px;
+    padding: 9px 11px;
+    border-radius: 10px;
+    color: hsl(var(--muted-foreground));
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+    transition: color .16s ease, background-color .16s ease;
+  }
+  .desktop-nav-link:hover { color: hsl(var(--foreground)); background: hsl(var(--muted)); }
+  .desktop-nav-link.is-active { color: hsl(var(--primary)); background: hsl(var(--accent)); font-weight: 700; }
+  .desktop-logout { flex: none; margin-top: 20px; color: hsl(var(--destructive)); }
+  .desktop-logout:hover { background: hsl(var(--destructive) / .08); }
+
+  .app-workspace { min-height: 100vh; margin-left: 252px; }
+  .desktop-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    min-height: 86px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 14px clamp(28px, 4vw, 64px);
+    border-bottom: 1px solid hsl(var(--border));
+    background: hsl(var(--background) / .94);
+    backdrop-filter: blur(14px);
+  }
+  .desktop-heading, .desktop-header-actions { display: flex; align-items: center; gap: 14px; }
+  .desktop-heading h1 { margin: 2px 0 0; color: hsl(var(--foreground)); font-size: 21px; font-weight: 700; letter-spacing: -.035em; }
+  .desktop-eyebrow { margin: 0; color: hsl(var(--muted-foreground)); font-size: 9px; font-weight: 700; letter-spacing: .14em; }
+  .desktop-back, .desktop-profile { display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid hsl(var(--border)); border-radius: 12px; color: hsl(var(--muted-foreground)); background: hsl(var(--card)); }
+  .desktop-back:hover, .desktop-profile:hover { color: hsl(var(--primary)); border-color: hsl(var(--primary) / .3); }
+  .app-main { padding: 0 clamp(28px, 4vw, 64px) 48px; overflow: visible; }
+  .app-page-content { width: 100%; max-width: 1500px; margin: 0 auto; }
+  .app-page-content > :first-child { padding-top: 28px; }
+  .mobile-header, .mobile-tabbar { display: none; }
+  .app-main.pb-20 { padding-bottom: 48px; }
+
+  /* Existing mobile page spacing becomes a calm desktop content rhythm. */
+  .app-page-content .p-4 { padding: 24px; }
+  .app-page-content form { width: min(100%, 1040px); margin-inline: auto; padding: 28px; border: 1px solid hsl(var(--border)); border-radius: 18px; background: hsl(var(--card)); box-shadow: 0 8px 28px hsl(var(--foreground) / .035); }
+  .app-page-content input, .app-page-content select, .app-page-content textarea { min-height: 42px; }
+  .app-page-content textarea { min-height: 104px; }
+  .app-page-content form button[type="submit"] { width: auto; min-width: 190px; }
+  .app-page-content button.bg-card.rounded-xl.border,
+  .app-page-content button.w-full.bg-card.rounded-xl.border {
+    border-radius: 14px;
+    box-shadow: 0 2px 10px hsl(var(--foreground) / .025);
+  }
+  .app-page-content button.bg-card.rounded-xl.border:hover,
+  .app-page-content button.w-full.bg-card.rounded-xl.border:hover { box-shadow: 0 8px 22px hsl(var(--foreground) / .07); transform: translateY(-1px); }
+  .app-page-content table { min-width: 720px; }
+  .app-page-content .overflow-auto { border: 1px solid hsl(var(--border)); border-radius: 14px; background: hsl(var(--card)); }
+
+  .home-brand { display: none; }
+  .home-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .home-stats > div { min-height: 132px; display: flex; flex-direction: column; justify-content: center; border-radius: 16px; }
+  .home-stats > div p:nth-of-type(1) { font-size: 26px; }
+  .home-stats > div p:nth-of-type(2) { margin-top: 3px; font-size: 12px; }
+  .home-actions { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .home-modules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .home-section-title { margin-top: 34px; font-size: 15px; }
+
+  .login-shell {
+    width: min(100% - 64px, 500px);
+    max-width: 500px;
+    min-height: auto;
+    margin: 7vh auto;
+    padding: 42px 48px 48px;
+    border: 1px solid hsl(var(--border));
+    border-radius: 24px;
+    background: hsl(var(--card));
+    box-shadow: 0 24px 80px hsl(var(--foreground) / .09);
+  }
+  body:has(.login-shell) {
+    background: linear-gradient(135deg, hsl(var(--accent) / .65), hsl(var(--background)) 58%, hsl(var(--muted)));
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+  .login-shell img { width: 148px; height: 148px; }
+  .login-shell > div { margin-bottom: 24px; }
+}
+
+@media (min-width: 1440px) {
+  .desktop-sidebar { width: 276px; padding-inline: 20px; }
+  .app-workspace { margin-left: 276px; }
+  .app-main { padding-inline: clamp(48px, 5vw, 88px); }
+  .desktop-topbar { padding-inline: clamp(48px, 5vw, 88px); }
+}
