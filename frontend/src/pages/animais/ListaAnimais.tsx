@@ -7,6 +7,7 @@ import { animalService } from "@/services/animalService";
 import { propriedadeService, type PropriedadeResumo } from "@/services/propriedadeService";
 import { API_BASE_URL, getApiErrorMessage, getAuthToken } from "@/lib/api";
 import type { Animal, CategoriaAnimal, StatusAnimal } from "@/types";
+import { AuthImage } from "@/components/AuthImage";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -282,11 +283,10 @@ export default function ListaAnimais() {
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center text-sm font-bold text-foreground overflow-hidden">
                         {shouldShowPhoto ? (
-                          <img
+                          <AuthImage
                             src={photoUrl}
                             alt={animal.nome}
                             className="h-full w-full object-cover"
-                            loading="lazy"
                             onError={() => {
                               setFailedPhotoIds((current) => new Set(current).add(animal.id));
                             }}

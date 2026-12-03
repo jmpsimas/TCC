@@ -8,7 +8,7 @@ import {
   type CheckupGestacionalApi,
   type GestacaoApi,
 } from "@/services/gestacaoService";
-import { getApiErrorMessage, getAuthToken, normalizePageResponse } from "@/lib/api";
+import { getApiErrorMessage, getAuthToken, normalizePageResponse, maskDateInput, toIsoDateFilter } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -36,14 +36,7 @@ function formatDateTime(value: string) {
 }
 
 function toBackendDate(value: string) {
-  const trimmed = value.trim();
-  if (!trimmed) return "";
-
-  const match = trimmed.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
-  if (!match) return trimmed;
-
-  const [, day, month, year] = match;
-  return `${year}-${month}-${day}`;
+  return toIsoDateFilter(value);
 }
 
 function getGestacaoLabel(gestacao: GestacaoApi) {
@@ -196,14 +189,14 @@ export default function ListaCheckups() {
           <Input
             className="bg-card"
             value={dataInicio}
-            onChange={(e) => setFilter("dataInicio", e.target.value)}
+            onChange={(e) => setFilter("dataInicio", maskDateInput(e.target.value))}
             placeholder="Início dd/mm/aaaa"
             inputMode="numeric"
           />
           <Input
             className="bg-card"
             value={dataFim}
-            onChange={(e) => setFilter("dataFim", e.target.value)}
+            onChange={(e) => setFilter("dataFim", maskDateInput(e.target.value))}
             placeholder="Fim dd/mm/aaaa"
             inputMode="numeric"
           />

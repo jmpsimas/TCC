@@ -69,6 +69,39 @@ export function withDayBounds<T extends { dataInicio?: string; dataFim?: string 
   };
 }
 
+/**
+ * Máscara para campos de data digitados: "01012025" vira "01/01/2025".
+ */
+export function maskDateInput(value: string) {
+  const digits = value.replace(/\D/g, "").slice(0, 8);
+  if (digits.length > 4) return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
+  if (digits.length > 2) return `${digits.slice(0, 2)}/${digits.slice(2)}`;
+  return digits;
+}
+
+/**
+ * Converte "dd/mm/aaaa" (ou "aaaa-mm-dd") em "aaaa-mm-dd".
+ * Devolve "" enquanto a data estiver incompleta ou for inválida, para não
+ * mandar valores pela metade para a API enquanto a pessoa digita.
+ */
+export function toIsoDateFilter(value: string) {
+  const trimmed = value.trim();
+  if (!trimmed) return "";
+
+  const br = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(trimmed);
+  const iso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(trimmed);
+  const [year, month, day] = br ? [br[3], br[2], br[1]] : iso ? [iso[1], iso[2], iso[3]] : [];
+  if (!year) return "";
+
+  const date = new Date(Number(year), Number(month) - 1, Number(day));
+  const valid =
+    date.getFullYear() === Number(year) &&
+    date.getMonth() === Number(month) - 1 &&
+    date.getDate() === Number(day);
+
+  return valid ? `${year}-${month}-${day}` : "";
+}
+
 export function unwrapPageContent<T>(response: T[] | PageResponse<T>) {
   return Array.isArray(response) ? response : response.content ?? [];
 }

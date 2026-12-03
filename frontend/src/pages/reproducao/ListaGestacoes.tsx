@@ -12,7 +12,7 @@ import {
   type ResultadoGestacao,
   type StatusGestacao,
 } from "@/services/gestacaoService";
-import { getApiErrorMessage, getAuthToken } from "@/lib/api";
+import { getApiErrorMessage, getAuthToken, maskDateInput, toIsoDateFilter } from "@/lib/api";
 import type { Animal } from "@/types";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -74,14 +74,7 @@ function formatDate(value?: string | null) {
 }
 
 function toBackendDate(value: string) {
-  const trimmed = value.trim();
-  if (!trimmed) return "";
-
-  const match = trimmed.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
-  if (!match) return trimmed;
-
-  const [, day, month, year] = match;
-  return `${year}-${month}-${day}`;
+  return toIsoDateFilter(value);
 }
 
 function getDoadoraLabel(gestacao: GestacaoApi) {
@@ -229,14 +222,14 @@ export default function ListaGestacoes() {
           <Input
             className="bg-card"
             value={filters.dataInicio}
-            onChange={(e) => setFilter("dataInicio", e.target.value)}
+            onChange={(e) => setFilter("dataInicio", maskDateInput(e.target.value))}
             placeholder="Início dd/mm/aaaa"
             inputMode="numeric"
           />
           <Input
             className="bg-card"
             value={filters.dataFim}
-            onChange={(e) => setFilter("dataFim", e.target.value)}
+            onChange={(e) => setFilter("dataFim", maskDateInput(e.target.value))}
             placeholder="Fim dd/mm/aaaa"
             inputMode="numeric"
           />

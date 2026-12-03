@@ -5,6 +5,7 @@ import { animalService, type Movimentacao, type TimelineEvento } from "@/service
 import { propriedadeService, type PropriedadeResumo } from "@/services/propriedadeService";
 import { getApiErrorMessage } from "@/lib/api";
 import type { Animal, CategoriaAnimal, SexoAnimal, StatusAnimal } from "@/types";
+import { AuthImage } from "@/components/AuthImage";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -75,6 +76,7 @@ export default function DetalheAnimal() {
   const [movForm, setMovForm] = useState({ propriedadeId: "", dataMovimentacao: "", motivo: "" });
   const [isSavingMov, setIsSavingMov] = useState(false);
   const [isUploadingFoto, setIsUploadingFoto] = useState(false);
+  const [fotoFalhou, setFotoFalhou] = useState<string | null>(null);
   const fotoInputRef = useRef<HTMLInputElement>(null);
 
   const carregarTimeline = useCallback(() => {
@@ -210,8 +212,13 @@ export default function DetalheAnimal() {
         <div className="flex items-center gap-4">
           <div className="relative shrink-0">
             <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center text-2xl font-bold text-primary overflow-hidden">
-              {animal.urlFoto ? (
-                <img src={animal.urlFoto} alt={animal.nome} className="w-full h-full object-cover" />
+              {animal.urlFoto && fotoFalhou !== animal.urlFoto ? (
+                <AuthImage
+                  src={animal.urlFoto}
+                  alt={animal.nome}
+                  className="w-full h-full object-cover"
+                  onError={() => setFotoFalhou(animal.urlFoto)}
+                />
               ) : (
                 animal.nome.charAt(0).toUpperCase()
               )}
