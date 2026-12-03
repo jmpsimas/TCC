@@ -1,4 +1,4 @@
-import { apiRequest, buildQueryString, unwrapPageContent, type PageResponse } from "@/lib/api";
+import { apiRequest, buildQueryString, unwrapPageContent, withDayBounds, type PageResponse } from "@/lib/api";
 
 export type ResultadoGestacao = "PRENHE" | "VAZIA" | "REABSORCAO" | "ABORTO";
 export type StatusGestacao = "EM_ANDAMENTO" | "FINALIZADA";
@@ -131,7 +131,7 @@ export const gestacaoService = {
 
   listarCheckupsPage(params?: ListarCheckupsParams) {
     return apiRequest<CheckupGestacionalApi[] | PageResponse<CheckupGestacionalApi>>(
-      `/api/v1/checkups-gestacionais${buildQueryString(params)}`
+      `/api/v1/checkups-gestacionais${buildQueryString(withDayBounds(params))}`
     );
   },
 

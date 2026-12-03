@@ -1,9 +1,10 @@
 import { useNavigate } from "react-router-dom";
 import { MobileLayout, GestacaoIcon } from "@/components/MobileLayout";
-import { ClipboardList, Heart, CheckCircle, Stethoscope } from "lucide-react";
+import { Activity, ClipboardList, Heart, CheckCircle, Stethoscope } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const modules = [
+  { label: "Painel Reprodutivo", desc: "Situação do plantel e alertas", icon: Activity, path: "/reproducao/painel", color: "bg-secondary/10 text-secondary" },
   { label: "Exame Reprodutivo", desc: "Monitoramento folicular", icon: ClipboardList, path: "/reproducao/exames", color: "bg-primary/10 text-primary" },
   { label: "Cobertura / Inseminação", desc: "IA, TE, ICSI, Monta Natural", icon: Heart, path: "/reproducao/coberturas", color: "bg-secondary/10 text-secondary" },
   { label: "Gestação", desc: "Diagnóstico e acompanhamento", icon: (props: any) => <GestacaoIcon {...props} className={cn(props.className, "scale-[1.5]")} />, path: "/reproducao/gestacoes", color: "bg-primary/10 text-primary" },

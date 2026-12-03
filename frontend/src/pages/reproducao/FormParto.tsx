@@ -87,6 +87,9 @@ function toBackendDateTime(value: string) {
 
 function formatDate(value?: string | null) {
   if (!value) return "";
+  // Data sem hora (aaaa-mm-dd): monta o texto direto, sem passar por UTC (evita 1 dia a menos).
+  const onlyDate = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (onlyDate) return `${onlyDate[3]}/${onlyDate[2]}/${onlyDate[1]}`;
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return value;
 

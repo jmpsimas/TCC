@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -129,6 +129,11 @@ export default function Login() {
         <Button type="submit" className="w-full h-12 text-base font-semibold" disabled={loading}>
           {loading ? "Entrando..." : "Entrar"}
         </Button>
+
+        <p className="text-center text-sm text-muted-foreground">
+          Ainda não tem conta?{" "}
+          <Link to="/cadastro" className="font-medium text-primary hover:underline">Criar conta</Link>
+        </p>
       </form>
     </div>
   );

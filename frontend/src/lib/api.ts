@@ -55,6 +55,20 @@ export function buildQueryString(params?: Record<string, unknown>) {
   return value ? `?${value}` : "";
 }
 
+/**
+ * A API espera data e hora (LocalDateTime) nos filtros de periodo.
+ * Converte "aaaa-mm-dd" em inicio (00:00:00) e fim (23:59:59) do dia.
+ */
+export function withDayBounds<T extends { dataInicio?: string; dataFim?: string }>(params?: T): T | undefined {
+  if (!params) return params;
+  const isDate = (value?: string) => !!value && /^\d{4}-\d{2}-\d{2}$/.test(value);
+  return {
+    ...params,
+    dataInicio: isDate(params.dataInicio) ? `${params.dataInicio}T00:00:00` : params.dataInicio,
+    dataFim: isDate(params.dataFim) ? `${params.dataFim}T23:59:59` : params.dataFim,
+  };
+}
+
 export function unwrapPageContent<T>(response: T[] | PageResponse<T>) {
   return Array.isArray(response) ? response : response.content ?? [];
 }

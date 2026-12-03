@@ -1,4 +1,4 @@
-import { apiRequest, buildQueryString, normalizePageResponse, unwrapPageContent, type PageResponse } from "@/lib/api";
+import { apiRequest, buildQueryString, normalizePageResponse, unwrapPageContent, withDayBounds, type PageResponse } from "@/lib/api";
 
 export type TipoProcedimento =
   | "MONTA_NATURAL"
@@ -54,7 +54,9 @@ export type ListarCoberturasParams = {
 };
 
 function toQueryString(params?: ListarCoberturasParams) {
-  return buildQueryString(params);
+  // A API usa doadoraAnimalId / produtorAnimalId e espera data e hora no periodo.
+  const { doadoraId, produtorId, ...rest } = withDayBounds(params) ?? {};
+  return buildQueryString({ ...rest, doadoraAnimalId: doadoraId, produtorAnimalId: produtorId });
 }
 
 function jsonRequest<T>(path: string, method: "POST" | "PUT", payload: unknown) {

@@ -2,7 +2,7 @@ import { ReactNode } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import {
   Home, Heart, Stethoscope, Menu, Building2, UserRound, Pill,
-  ClipboardList, CheckCircle, LogOut, ChevronLeft, type LucideIcon,
+  ClipboardList, CheckCircle, LogOut, ChevronLeft, Users, UserCheck, Package, Truck, Activity, type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
@@ -31,10 +31,17 @@ const sections: { title: string; links: DesktopLink[] }[] = [
   { title: "GESTÃO", links: [
     { path: "/animais", label: "Animais", icon: FerraduraIcon },
     { path: "/propriedades", label: "Propriedades", icon: Building2 },
+    { path: "/proprietarios", label: "Proprietários", icon: Users },
+    { path: "/cuidadores", label: "Cuidadores", icon: UserCheck },
     { path: "/perfil", label: "Meu perfil", icon: UserRound },
+  ] },
+  { title: "ESTOQUE", links: [
+    { path: "/insumos", label: "Insumos", icon: Package },
+    { path: "/fornecedores", label: "Fornecedores", icon: Truck },
   ] },
   { title: "REPRODUÇÃO", links: [
     { path: "/reproducao", label: "Visão geral", icon: Heart },
+    { path: "/reproducao/painel", label: "Painel reprodutivo", icon: Activity },
     { path: "/reproducao/exames", label: "Exames reprodutivos", icon: ClipboardList },
     { path: "/reproducao/coberturas", label: "Coberturas", icon: Heart },
     { path: "/reproducao/gestacoes", label: "Gestações", icon: GestacaoIcon },

@@ -1,4 +1,4 @@
-import { apiRequest, buildQueryString, normalizePageResponse, unwrapPageContent, type PageResponse } from "@/lib/api";
+import { apiRequest, buildQueryString, normalizePageResponse, unwrapPageContent, withDayBounds, type PageResponse } from "@/lib/api";
 
 export type EdemaUterino =
   | "AUSENTE"
@@ -67,7 +67,7 @@ export type InsumoResumo = {
 };
 
 function toQueryString(params?: ListarExamesReprodutivosParams) {
-  return buildQueryString(params);
+  return buildQueryString(withDayBounds(params));
 }
 
 function jsonRequest<T>(path: string, method: "POST" | "PUT", payload: unknown) {

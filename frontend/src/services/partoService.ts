@@ -1,4 +1,4 @@
-import { apiRequest, buildQueryString, normalizePageResponse, unwrapPageContent, type PageResponse } from "@/lib/api";
+import { apiRequest, buildQueryString, normalizePageResponse, unwrapPageContent, withDayBounds, type PageResponse } from "@/lib/api";
 import type { ResultadoGestacao, StatusGestacao } from "@/services/gestacaoService";
 
 export type TipoParto = "NORMAL" | "DISTOCICO" | "CESARIANA";
@@ -89,7 +89,7 @@ export type ListarGestacoesPartoParams = {
 };
 
 function toQueryString(params?: ListarPartosParams) {
-  return buildQueryString(params);
+  return buildQueryString(withDayBounds(params));
 }
 
 function toGestacoesQueryString(params?: ListarGestacoesPartoParams) {

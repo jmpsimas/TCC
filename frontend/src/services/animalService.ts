@@ -30,6 +30,34 @@ const statusBackend: Record<StatusAnimal, "ATIVO" | "VENDIDO" | "OBITO"> = {
   obito: "OBITO",
 };
 
+export type TipoEventoTimeline =
+  | "MOVIMENTACAO"
+  | "ATENDIMENTO_CLINICO"
+  | "EXAME_REPRODUTIVO"
+  | "COBERTURA"
+  | "GESTACAO"
+  | "CHECKUP_GESTACIONAL"
+  | "PARTO"
+  | "NASCIMENTO";
+
+export type Movimentacao = {
+  id: number;
+  animalId: number;
+  nomeAnimal: string | null;
+  propriedadeId: number;
+  nomePropriedade: string | null;
+  dataMovimentacao: string;
+  motivo: string | null;
+};
+
+export type TimelineEvento = {
+  id: number;
+  tipo: TipoEventoTimeline | string;
+  titulo: string;
+  descricao: string | null;
+  dataHora: string;
+};
+
 function normalizeParams(params?: ListarAnimaisParams) {
   if (!params) return undefined;
 
@@ -49,6 +77,30 @@ function normalizePayload(payload: AnimalRequest): AnimalRequest {
 }
 
 export const animalService = {
+  // Eventos do animal (exame, cobertura, gestacao, check-up, parto...), do mais recente ao mais antigo.
+  // Envia a foto do animal (multipart, campo "file") e devolve a URL salva.
+  uploadFoto(id: number, file: File) {
+    const body = new FormData();
+    body.append("file", file);
+    return apiRequest<{ url?: string; urlFoto?: string }>(`/api/v1/animais/${id}/foto`, { method: "POST", body });
+  },
+
+  listarMovimentacoes(id: number) {
+    return apiRequest<Movimentacao[]>(`/api/v1/animais/${id}/movimentacoes`);
+  },
+
+  registrarMovimentacao(id: number, dados: { propriedadeId: number; dataMovimentacao: string | null; motivo: string }) {
+    return apiRequest<Movimentacao>(`/api/v1/animais/${id}/movimentacoes`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(dados),
+    });
+  },
+
+  listarTimeline(id: number) {
+    return apiRequest<TimelineEvento[]>(`/api/v1/animais/${id}/timeline`);
+  },
+
   async listarAnimais(params?: ListarAnimaisParams) {
     const response = await apiRequest<Animal[] | PageResponse<Animal>>(
       `/api/v1/animais${buildQueryString(normalizeParams(params))}`

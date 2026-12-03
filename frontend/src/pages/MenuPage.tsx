@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { MobileLayout, FerraduraIcon, GestacaoIcon } from "@/components/MobileLayout";
 import { cn } from "@/lib/utils";
 import { clearAuthSession } from "@/lib/authSession";
-import { Building2, UserRound, Heart, Stethoscope, Pill, ClipboardList, CheckCircle, LogOut, type LucideIcon } from "lucide-react";
+import { Building2, UserRound, Users, UserCheck, Package, Truck, Activity, Heart, Stethoscope, Pill, ClipboardList, CheckCircle, LogOut, type LucideIcon } from "lucide-react";
 import logo from "@/assets/equimanejo-mark.png";
 
 type MenuIconProps = {
@@ -26,7 +26,7 @@ const sections: MenuSection[] = [
   {
     title: "Conta",
     items: [
-      { label: "Meu Perfil", icon: UserRound, path: "/perfil", hidden: true },
+      { label: "Meu Perfil", icon: UserRound, path: "/perfil" },
     ]
   },
   {
@@ -34,11 +34,21 @@ const sections: MenuSection[] = [
     items: [
       { label: "Propriedades", icon: Building2, path: "/propriedades" },
       { label: "Animais", icon: FerraduraIcon, path: "/animais" },
+      { label: "Proprietários", icon: Users, path: "/proprietarios" },
+      { label: "Cuidadores", icon: UserCheck, path: "/cuidadores" },
+    ]
+  },
+  {
+    title: "Estoque",
+    items: [
+      { label: "Insumos", icon: Package, path: "/insumos" },
+      { label: "Fornecedores", icon: Truck, path: "/fornecedores" },
     ]
   },
   {
     title: "Reprodução",
     items: [
+      { label: "Painel Reprodutivo", icon: Activity, path: "/reproducao/painel" },
       { label: "Exames Reprodutivos", icon: ClipboardList, path: "/reproducao/exames" },
       { label: "Coberturas", icon: Heart, path: "/reproducao/coberturas" },
       { label: "Gestações", icon: (props: MenuIconProps) => <GestacaoIcon {...props} className={cn(props.className, "scale-[1.5]")} />, path: "/reproducao/gestacoes" },

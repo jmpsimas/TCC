@@ -12,6 +12,7 @@ import { queryClient } from "@/lib/queryClient";
 
 // Pages
 import Login from "./pages/Login";
+import Cadastro from "./pages/Cadastro";
 import HomePage from "./pages/HomePage";
 import MenuPage from "./pages/MenuPage";
 import NotFound from "./pages/NotFound";
@@ -28,8 +29,21 @@ import DetalheAnimal from "./pages/animais/DetalheAnimal";
 // Veterinários
 import MeuPerfil from "./pages/veterinarios/MeuPerfil";
 
+// Proprietários e cuidadores
+import ListaProprietarios from "./pages/proprietarios/ListaProprietarios";
+import FormProprietario from "./pages/proprietarios/FormProprietario";
+import ListaCuidadores from "./pages/cuidadores/ListaCuidadores";
+import FormCuidador from "./pages/cuidadores/FormCuidador";
+
+// Estoque
+import ListaInsumos from "./pages/estoque/ListaInsumos";
+import FormInsumo from "./pages/estoque/FormInsumo";
+import ListaFornecedores from "./pages/estoque/ListaFornecedores";
+import FormFornecedor from "./pages/estoque/FormFornecedor";
+
 // Reprodução
 import ReproducaoHub from "./pages/reproducao/ReproducaoHub";
+import PainelReprodutivo from "./pages/reproducao/PainelReprodutivo";
 import ListaExames from "./pages/reproducao/ListaExames";
 import FormExame from "./pages/reproducao/FormExame";
 import ListaCoberturas from "./pages/reproducao/ListaCoberturas";
@@ -91,6 +105,7 @@ const App = () => {
             <Routes>
               <Route path="/" element={<AuthEntry />} />
               <Route path="/login" element={<AuthEntry />} />
+              <Route path="/cadastro" element={getAuthToken() ? <Navigate to="/home" replace /> : <Cadastro />} />
               <Route path="/home" element={<HomePage />} />
               <Route path="/menu" element={<MenuPage />} />
               <Route path="/perfil" element={<MeuPerfil />} />
@@ -100,6 +115,22 @@ const App = () => {
               <Route path="/propriedades/novo" element={<FormPropriedade />} />
               <Route path="/propriedades/:id" element={<FormPropriedade />} />
 
+              {/* Proprietários e cuidadores */}
+              <Route path="/proprietarios" element={<ListaProprietarios />} />
+              <Route path="/proprietarios/novo" element={<FormProprietario />} />
+              <Route path="/proprietarios/:id" element={<FormProprietario />} />
+              <Route path="/cuidadores" element={<ListaCuidadores />} />
+              <Route path="/cuidadores/novo" element={<FormCuidador />} />
+              <Route path="/cuidadores/:id" element={<FormCuidador />} />
+
+              {/* Estoque */}
+              <Route path="/insumos" element={<ListaInsumos />} />
+              <Route path="/insumos/novo" element={<FormInsumo />} />
+              <Route path="/insumos/:id" element={<FormInsumo />} />
+              <Route path="/fornecedores" element={<ListaFornecedores />} />
+              <Route path="/fornecedores/novo" element={<FormFornecedor />} />
+              <Route path="/fornecedores/:id" element={<FormFornecedor />} />
+
               {/* Animais */}
               <Route path="/animais" element={<ListaAnimais />} />
               <Route path="/animais/novo" element={<FormAnimal />} />
@@ -108,6 +139,7 @@ const App = () => {
 
               {/* Reprodução */}
               <Route path="/reproducao" element={<ReproducaoHub />} />
+              <Route path="/reproducao/painel" element={<PainelReprodutivo />} />
               <Route path="/reproducao/exames" element={<ListaExames />} />
               <Route path="/reproducao/exame/novo" element={<FormExame />} />
               <Route path="/reproducao/exame/:id" element={<FormExame />} />
