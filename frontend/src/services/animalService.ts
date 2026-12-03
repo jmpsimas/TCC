@@ -89,7 +89,7 @@ export const animalService = {
     return apiRequest<Movimentacao[]>(`/api/v1/animais/${id}/movimentacoes`);
   },
 
-  registrarMovimentacao(id: number, dados: { propriedadeId: number; dataMovimentacao: string | null; motivo: string }) {
+  registrarMovimentacao(id: number, dados: { propriedadeId: number; dataMovimentacao: string | null; motivo: string | null }) {
     return apiRequest<Movimentacao>(`/api/v1/animais/${id}/movimentacoes`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },

@@ -157,7 +157,7 @@ export default function DetalheAnimal() {
       await animalService.registrarMovimentacao(Number(id), {
         propriedadeId: Number(movForm.propriedadeId),
         dataMovimentacao: movForm.dataMovimentacao ? `${movForm.dataMovimentacao}:00` : null,
-        motivo: movForm.motivo,
+        motivo: movForm.motivo.trim() || null,
       });
       setMovForm({ propriedadeId: "", dataMovimentacao: "", motivo: "" });
       setMostrarFormMov(false);
