@@ -187,7 +187,7 @@ export default function ListaCoberturas() {
             className="bg-card"
             value={filters.dataInicio}
             onChange={(e) => setFilter("dataInicio", e.target.value)}
-            placeholder="Inicio dd/mm/aaaa"
+            placeholder="Início dd/mm/aaaa"
             inputMode="numeric"
           />
           <Input

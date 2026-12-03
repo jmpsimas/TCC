@@ -71,7 +71,8 @@ export function MobileLayout({ children, title, showBack, hideNav, headerRight }
   const safeActiveIndex = activeIndex >= 0 ? activeIndex : 2;
   const maskPositionX = `${(safeActiveIndex * 20) + 10}%`;
   const pageTitle = title || (location.pathname === "/home" ? "Visão geral" : "EquiManejo");
-  const isActive = (path: string) => path === "/home"
+  const exactOnly = ["/home", "/reproducao", "/clinico"];
+  const isActive = (path: string) => exactOnly.includes(path)
     ? location.pathname === path
     : location.pathname === path || location.pathname.startsWith(`${path}/`);
 
