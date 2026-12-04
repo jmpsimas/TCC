@@ -123,7 +123,7 @@ export default function ListaPropriedades() {
               Anterior
             </Button>
             <span className="text-center text-xs text-muted-foreground">
-              Pagina {currentPage + 1} de {totalPages}
+              Página {currentPage + 1} de {totalPages}
             </span>
             <Button type="button" variant="outline" disabled={page + 1 >= totalPages} onClick={() => setPage((prev) => prev + 1)}>
               Próxima

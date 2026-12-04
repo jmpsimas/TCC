@@ -297,7 +297,7 @@ export default function FormCobertura() {
               </Select>
             </div>
             <div className="space-y-2">
-              <Label>Tipo Semen</Label>
+              <Label>Tipo de Sêmen</Label>
               <Select
                 disabled={semenDisabled}
                 value={form.tipoSemen}

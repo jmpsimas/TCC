@@ -221,7 +221,7 @@ export default function ListaCoberturas() {
                   {cobertura.propriedadeNome ?? `Propriedade #${cobertura.propriedadeId}`} - {formatDate(cobertura.dataHora)}
                 </p>
                 <p className="text-xs text-muted-foreground mt-1">
-                  Semen: {cobertura.tipoSemen ? semenLabels[cobertura.tipoSemen] : "Não se aplica"}
+                  Sêmen: {cobertura.tipoSemen ? semenLabels[cobertura.tipoSemen] : "Não se aplica"}
                 </p>
                 {cobertura.observacoes && (
                   <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{cobertura.observacoes}</p>
@@ -234,7 +234,7 @@ export default function ListaCoberturas() {
               Anterior
             </Button>
             <span className="text-xs text-muted-foreground whitespace-nowrap">
-              Pagina {page + 1} de {totalPages}
+              Página {page + 1} de {totalPages}
             </span>
             <Button type="button" variant="outline" disabled={page + 1 >= totalPages} onClick={() => setPage((prev) => prev + 1)}>
               Próxima

@@ -14,7 +14,7 @@ import {
   type CriarGestacaoPayload,
   type ResultadoGestacao,
 } from "@/services/gestacaoService";
-import { getApiErrorMessage, getAuthToken } from "@/lib/api";
+import { getApiErrorMessage, getAuthToken, maskDateInput } from "@/lib/api";
 import type { Animal } from "@/types";
 import { toast } from "sonner";
 
@@ -257,8 +257,8 @@ export default function FormGestacao() {
               <Label>Data Previsão de Parto</Label>
               <Input
                 value={form.dataPrevisaoParto}
-                onChange={(e) => set("dataPrevisaoParto", e.target.value)}
-                placeholder="16/04/2027"
+                onChange={(e) => set("dataPrevisaoParto", maskDateInput(e.target.value))}
+                placeholder="dd/mm/aaaa"
                 inputMode="numeric"
               />
             </div>

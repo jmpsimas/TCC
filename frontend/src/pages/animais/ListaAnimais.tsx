@@ -18,7 +18,7 @@ import { toast } from "sonner";
 const PAGE_SIZE = 10;
 
 const categorias: Array<{ value: CategoriaAnimal; label: string }> = [
-  { value: "GARANHAO", label: "Garanhao" },
+  { value: "GARANHAO", label: "Garanhão" },
   { value: "EGUA", label: "Égua" },
   { value: "POTRO", label: "Potro" },
   { value: "RECEPTORA", label: "Receptora" },
@@ -27,7 +27,7 @@ const categorias: Array<{ value: CategoriaAnimal; label: string }> = [
 const statusOptions: Array<{ value: StatusAnimal; label: string }> = [
   { value: "ATIVO", label: "Ativo" },
   { value: "VENDIDO", label: "Vendido" },
-  { value: "OBITO", label: "Obito" },
+  { value: "OBITO", label: "Óbito" },
 ];
 
 const categoriaColors: Record<CategoriaAnimal, string> = {
@@ -316,7 +316,7 @@ export default function ListaAnimais() {
                 Anterior
               </Button>
               <span className="text-center text-xs text-muted-foreground">
-                Pagina {currentPage + 1} de {totalPages}
+                Página {currentPage + 1} de {totalPages}
               </span>
               <Button type="button" variant="outline" disabled={page + 1 >= totalPages} onClick={() => setPage((prev) => prev + 1)}>
                 Próxima

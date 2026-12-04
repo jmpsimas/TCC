@@ -33,8 +33,8 @@ const edemaLabels: Record<EdemaUterino, string> = {
 
 const corpoLuteoLabels: Record<CorpoLuteo, string> = {
   AUSENTE: "Ausente",
-  OVARIO_ESQUERDO: "Ovario esquerdo",
-  OVARIO_DIREITO: "Ovario direito",
+  OVARIO_ESQUERDO: "Ovário esquerdo",
+  OVARIO_DIREITO: "Ovário direito",
   AMBOS: "Ambos",
 };
 
@@ -204,10 +204,10 @@ export default function ListaExames() {
                   {exame.propriedadeNome ?? `Propriedade #${exame.propriedadeId}`}
                 </p>
                 <p className="text-xs text-muted-foreground mt-1">
-                  Foliculo: {exame.diametroFolicular}mm - Edema: {edemaLabels[exame.edemaUterino] ?? exame.edemaUterino}
+                  Folículo: {exame.diametroFolicular}mm - Edema: {edemaLabels[exame.edemaUterino] ?? exame.edemaUterino}
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  Corpo luteo: {corpoLuteoLabels[exame.corpoLuteo] ?? exame.corpoLuteo}
+                  Corpo lúteo: {corpoLuteoLabels[exame.corpoLuteo] ?? exame.corpoLuteo}
                 </p>
                 {exame.observacoes && (
                   <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{exame.observacoes}</p>
@@ -220,7 +220,7 @@ export default function ListaExames() {
               Anterior
             </Button>
             <span className="text-xs text-muted-foreground whitespace-nowrap">
-              Pagina {page + 1} de {totalPages}
+              Página {page + 1} de {totalPages}
             </span>
             <Button type="button" variant="outline" disabled={page + 1 >= totalPages} onClick={() => setPage((prev) => prev + 1)}>
               Próxima

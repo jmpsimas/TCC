@@ -204,7 +204,7 @@ export default function ListaPartos() {
               Anterior
             </Button>
             <span className="text-xs text-muted-foreground whitespace-nowrap">
-              Pagina {page + 1} de {totalPages}
+              Página {page + 1} de {totalPages}
             </span>
             <Button type="button" variant="outline" disabled={page + 1 >= totalPages} onClick={() => setPage((prev) => prev + 1)}>
               Próxima
